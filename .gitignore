@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+
+# Allure (временно закомментировано для сдачи)
+# allure-results/
+# allure-report/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
