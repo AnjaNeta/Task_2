@@ -13,7 +13,9 @@ class TestCreateOrder:
         user_payload, access_token = created_user
         payload = {"ingredients": OrderData.INGREDIENT_IDS["valid"]}
         headers = {'Authorization': access_token}
-        response = requests.post(ORDERS_URL, json=payload, headers=headers)
+        
+        with allure.step("Отправить запрос на создание заказа с авторизацией"):
+            response = requests.post(ORDERS_URL, json=payload, headers=headers)
 
         assert response.status_code == 200
         assert response.json()['success'] is True
@@ -23,7 +25,9 @@ class TestCreateOrder:
     @allure.title('Создание заказа без авторизации')
     def test_create_order_without_auth_success(self):
         payload = {"ingredients": OrderData.INGREDIENT_IDS["valid"]}
-        response = requests.post(ORDERS_URL, json=payload)
+        
+        with allure.step("Отправить запрос на создание заказа без авторизации"):
+            response = requests.post(ORDERS_URL, json=payload)
 
         assert response.status_code == 200
         assert response.json()['success'] is True
@@ -35,7 +39,9 @@ class TestCreateOrder:
         user_payload, access_token = created_user
         payload = {"ingredients": OrderData.INGREDIENT_IDS["valid"]}
         headers = {'Authorization': access_token}
-        response = requests.post(ORDERS_URL, json=payload, headers=headers)
+        
+        with allure.step("Отправить запрос на создание заказа c ингредиентами"):
+            response = requests.post(ORDERS_URL, json=payload, headers=headers)
 
         assert response.status_code == 200
         assert response.json()['success'] is True
@@ -46,7 +52,9 @@ class TestCreateOrder:
         user_payload, access_token = created_user
         payload = {"ingredients": []}
         headers = {'Authorization': access_token}
-        response = requests.post(ORDERS_URL, json=payload, headers=headers)
+        
+        with allure.step("Отправить запрос на создание заказа без ингредиентов"):
+            response = requests.post(ORDERS_URL, json=payload, headers=headers)
 
         assert response.status_code == 400
         assert response.json()['success'] is False
@@ -57,7 +65,9 @@ class TestCreateOrder:
         user_payload, access_token = created_user
         payload = {"ingredients": OrderData.INGREDIENT_IDS["invalid"]}
         headers = {'Authorization': access_token}
-        response = requests.post(ORDERS_URL, json=payload, headers=headers)
-        # По документации, сервер возвращает 500 Internal Server Error
+        
+        with allure.step("Отправить запрос на создание заказа неверным хешем ингредиентов"):
+            response = requests.post(ORDERS_URL, json=payload, headers=headers)
         assert response.status_code == 500
+
 
